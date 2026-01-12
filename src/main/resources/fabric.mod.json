@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "shoreline-addon-template",
+  "version": "${version}",
+  "name": "ShorelineAddonTemplate",
+  "description": "An addon mod for Shoreline 1.0 beta 24 and 25",
+  "authors": [
+    "strictpvp"
+  ],
+  "license": "MIT",
+  "icon": "assets/shoreline-addon/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "me.strictpvp.shorelineAddon.ShorelineAddon"
+    ]
+  },
+  "mixins": [
+    "addon.mixins.json"
+  ],
+  "depends": {
+    "java": ">=21",
+    "fabricloader": "*",
+    "minecraft": "${minecraft_version}",
+    "shoreline": "1.0"
+  }
+}
