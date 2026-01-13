@@ -11,6 +11,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.command.CommandSource;
 import net.shoreline.client.api.command.Command;
 import net.shoreline.client.api.module.Module;
+import net.shoreline.client.api.module.ToggleModule;
 import net.shoreline.client.impl.manager.ModuleManager;
 import net.shoreline.client.impl.manager.client.CommandManager;
 import net.shoreline.client.init.Managers;
@@ -31,6 +32,10 @@ public class FeatureUtils {
             Method register = ModuleManager.class.getDeclaredMethod("register", Module.class);
             register.setAccessible(true);
             register.invoke(manager, module);
+
+            if (module instanceof ToggleModule tModule) {
+                Managers.MACRO.register(tModule.getKeybinding());
+            }
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
